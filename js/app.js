@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
       eternal_union_lead: "An Eternal Union of Love & Togetherness",
       hero_date_place: "11TH DECEMBER 2026 • SIRSA (HARYANA)",
       blessing_grandparents: "With the heavenly blessings of",
-      formal_invite_line: "joyfully invite you to celebrate the royal wedding ceremony of their beloved daughter",
+      formal_invite_line: "<strong>Smt. Manju Devi &amp; Shri Brahamdutt Jangir</strong><br />cordially invite you to celebrate the wedding ceremony of their beloved daughter",
       groom_parents_line: "Son of Smt. Anita Devi & Shri Mahavir Prasad Jangir",
       weds_label: "weds",
       bride_parents_line: "Daughter of Smt. Manju Devi & Shri Brahamdutt Jangir",
@@ -661,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
       eternal_union_lead: "दो हृदयों का पावन एवं अटूट बंधन",
       hero_date_place: "शुक्रवार, 11 दिसंबर 2026 • सिरसा (हरियाणा)",
       blessing_grandparents: "परम पूज्य पूर्वजों के शुभाशीर्वाद से",
-      formal_invite_line: "श्रीमती मंजू देवी एवं श्री ब्रह्मदत्त जांगिड़ सपरिवार अपनी सुपुत्री के पाणिग्रहण संस्कार में आपको सादर आमंत्रित करते हैं",
+      formal_invite_line: "<strong>श्रीमती मंजू देवी एवं श्री ब्रह्मदत्त जांगिड़</strong><br />सपरिवार अपनी सुपुत्री के पाणिग्रहण संस्कार में आपको सादर आमंत्रित करते हैं",
       groom_parents_line: "सुपुत्र: श्रीमती अनिता देवी एवं श्री महावीर प्रसाद जांगिड़",
       weds_label: "संग",
       bride_parents_line: "सुपुत्री: श्रीमती मंजू देवी एवं श्री ब्रह्मदत्त जांगिड़",
@@ -738,7 +738,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (translations[lang] && translations[lang][key]) {
-        el.innerText = translations[lang][key];
+        if (translations[lang][key].includes('<') || translations[lang][key].includes('\n')) {
+          el.innerHTML = translations[lang][key].replace(/\n/g, '<br />');
+        } else {
+          el.innerText = translations[lang][key];
+        }
       }
     });
   }
